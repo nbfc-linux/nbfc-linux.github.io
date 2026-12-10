@@ -49,24 +49,64 @@
           <tr>
             <th>Operating System</th>
             <th>Download</th>
+            <th>Command</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>Arch Linux</td>
-            <td><a href="%NBFC_LINUX_ARCHLINUX_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_ARCHLINUX_KB%KB)</a></td>
+            <td><a href="%NBFC_LINUX_ARCH_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_ARCH_KB%KB)</a></td>
+            <td><code>sudo pacman -U ./%NBFC_LINUX_ARCH_PACKAGE%</code></td>
           </tr>
           <tr>
-            <td>Debian (Bookworm)</td>
-            <td><a href="%NBFC_LINUX_DEBIAN_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_DEBIAN_KB%KB)</a></td>
+            <td>Debian Trixie</td>
+            <td><a href="%NBFC_LINUX_DEBIAN_TRIXIE_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_DEBIAN_TRIXIE_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_LINUX_DEBIAN_TRIXIE_PACKAGE%</code></td>
           </tr>
           <tr>
-            <td>Fedora 42 (Adams)</td>
-            <td><a href="%NBFC_LINUX_FEDORA_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_FEDORA_KB%KB)</a></td>
+            <td>Debian Bookworm</td>
+            <td><a href="%NBFC_LINUX_DEBIAN_BOOKWORM_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_DEBIAN_BOOKWORM_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_LINUX_DEBIAN_BOOKWORM_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Ubuntu Resolute</td>
+            <td><a href="%NBFC_LINUX_UBUNTU_RESOLUTE_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_UBUNTU_RESOLUTE_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_LINUX_UBUNTU_RESOLUTE_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Ubuntu Noble</td>
+            <td><a href="%NBFC_LINUX_UBUNTU_NOBLE_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_UBUNTU_NOBLE_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_LINUX_UBUNTU_NOBLE_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Ubuntu Jammy</td>
+            <td><a href="%NBFC_LINUX_UBUNTU_JAMMY_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_UBUNTU_JAMMY_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_LINUX_UBUNTU_JAMMY_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Linux Mint 22</td>
+            <td><a href="%NBFC_LINUX_LINUX_MINT_22_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_LINUX_MINT_22_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_LINUX_LINUX_MINT_22_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Linux Mint 21</td>
+            <td><a href="%NBFC_LINUX_LINUX_MINT_21_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_LINUX_MINT_21_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_LINUX_LINUX_MINT_21_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Fedora 44</td>
+            <td><a href="%NBFC_LINUX_FEDORA_44_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_FEDORA_44_KB%KB)</a></td>
+            <td><code>sudo dnf install ./%NBFC_LINUX_FEDORA_44_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Fedora 43</td>
+            <td><a href="%NBFC_LINUX_FEDORA_43_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_FEDORA_43_KB%KB)</a></td>
+            <td><code>sudo dnf install ./%NBFC_LINUX_FEDORA_43_PACKAGE%</code></td>
           </tr>
           <tr>
             <td>OpenSuse (Tumbleweed)</td>
             <td><a href="%NBFC_LINUX_OPENSUSE_URL%">Download %NBFC_LINUX_TAG% (%NBFC_LINUX_OPENSUSE_KB%KB)</a></td>
+            <td><code>sudo zypper install ./%NBFC_LINUX_OPENSUSE_PACKAGE%</code></td>
           </tr>
         </tbody>
       </table>
@@ -82,24 +122,29 @@
           <tr>
             <th>Operating System</th>
             <th>Download</th>
+            <th>Command</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>Arch Linux</td>
-            <td><a href="%NBFC_GTK_ARCHLINUX_URL%">Download %NBFC_GTK_TAG% (%NBFC_GTK_ARCHLINUX_KB%KB)</a></td>
+            <td><a href="%NBFC_GTK_ARCH_URL%">Download %NBFC_GTK_TAG% (%NBFC_GTK_ARCH_KB%KB)</a></td>
+            <td><code>sudo pacman -U ./%NBFC_GTK_ARCH_PACKAGE%</code></td>
           </tr>
           <tr>
-            <td>Debian (Bookworm)</td>
+            <td>Debian</td>
             <td><a href="%NBFC_GTK_DEBIAN_URL%">Download %NBFC_GTK_TAG% (%NBFC_GTK_DEBIAN_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_GTK_DEBIAN_PACKAGE%</code></td>
           </tr>
           <tr>
-            <td>Fedora 42 (Adams)</td>
+            <td>Fedora</td>
             <td><a href="%NBFC_GTK_FEDORA_URL%">Download %NBFC_GTK_TAG% (%NBFC_GTK_FEDORA_KB%KB)</a></td>
+            <td><code>sudo dnf install ./%NBFC_GTK_FEDORA_PACKAGE%</code></td>
           </tr>
           <tr>
-            <td>OpenSuse (Tumbleweed)</td>
+            <td>OpenSuse</td>
             <td><a href="%NBFC_GTK_OPENSUSE_URL%">Download %NBFC_GTK_TAG% (%NBFC_GTK_OPENSUSE_KB%KB)</a></td>
+            <td><code>sudo zypper install ./%NBFC_GTK_OPENSUSE_PACKAGE%</code></td>
           </tr>
         </tbody>
       </table>
@@ -110,27 +155,101 @@
           <tr>
             <th>Operating System</th>
             <th>Download</th>
+            <th>Command</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>Arch Linux</td>
-            <td><a href="%NBFC_QT_ARCHLINUX_URL%">Download %NBFC_QT_TAG% (%NBFC_QT_ARCHLINUX_KB%KB)</a></td>
+            <td><a href="%NBFC_QT_ARCH_URL%">Download %NBFC_QT_TAG% (%NBFC_QT_ARCH_KB%KB)</a></td>
+            <td><code>sudo pacman -U ./%NBFC_QT_ARCH_PACKAGE%</code></td>
           </tr>
           <tr>
-            <td>Debian (Bookworm)</td>
+            <td>Debian</td>
             <td><a href="%NBFC_QT_DEBIAN_URL%">Download %NBFC_QT_TAG% (%NBFC_QT_DEBIAN_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_QT_DEBIAN_PACKAGE%</code></td>
           </tr>
           <tr>
-            <td>Fedora 42 (Adams)</td>
+            <td>Fedora</td>
             <td><a href="%NBFC_QT_FEDORA_URL%">Download %NBFC_QT_TAG% (%NBFC_QT_FEDORA_KB%KB)</a></td>
+            <td><code>sudo dnf install ./%NBFC_QT_FEDORA_PACKAGE%</code></td>
           </tr>
           <tr>
-            <td>OpenSuse (Tumbleweed)</td>
+            <td>OpenSuse</td>
             <td><a href="%NBFC_QT_OPENSUSE_URL%">Download %NBFC_QT_TAG% (%NBFC_QT_OPENSUSE_KB%KB)</a></td>
+            <td><code>sudo zypper install ./%NBFC_QT_OPENSUSE_PACKAGE%</code></td>
           </tr>
         </tbody>
       </table>
+
+      <h3>XFCE4 Tray</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Operating System</th>
+            <th>Download</th>
+            <th>Command</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Arch Linux</td>
+            <td><a href="%NBFC_XFCE4_TRAY_ARCH_URL%">Download %NBFC_XFCE4_TRAY_TAG% (%NBFC_XFCE4_TRAY_ARCH_KB%KB)</a></td>
+            <td><code>sudo pacman -U ./%NBFC_XFCE4_TRAY_ARCH_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Debian Trixie</td>
+            <td><a href="%NBFC_XFCE4_TRAY_DEBIAN_TRIXIE_URL%">Download %NBFC_XFCE4_TRAY_TAG% (%NBFC_XFCE4_TRAY_DEBIAN_TRIXIE_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_XFCE4_TRAY_DEBIAN_TRIXIE_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Debian Bookworm</td>
+            <td><a href="%NBFC_XFCE4_TRAY_DEBIAN_BOOKWORM_URL%">Download %NBFC_XFCE4_TRAY_TAG% (%NBFC_XFCE4_TRAY_DEBIAN_BOOKWORM_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_XFCE4_TRAY_DEBIAN_BOOKWORM_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Ubuntu Noble</td>
+            <td><a href="%NBFC_XFCE4_TRAY_UBUNTU_NOBLE_URL%">Download %NBFC_XFCE4_TRAY_TAG% (%NBFC_XFCE4_TRAY_UBUNTU_NOBLE_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_XFCE4_TRAY_UBUNTU_NOBLE_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Ubuntu Jammy</td>
+            <td><a href="%NBFC_XFCE4_TRAY_UBUNTU_JAMMY_URL%">Download %NBFC_XFCE4_TRAY_TAG% (%NBFC_XFCE4_TRAY_UBUNTU_JAMMY_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_XFCE4_TRAY_UBUNTU_JAMMY_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Linux Mint 22</td>
+            <td><a href="%NBFC_XFCE4_TRAY_LINUX_MINT_22_URL%">Download %NBFC_XFCE4_TRAY_TAG% (%NBFC_XFCE4_TRAY_LINUX_MINT_22_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_XFCE4_TRAY_LINUX_MINT_22_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Linux Mint 21</td>
+            <td><a href="%NBFC_XFCE4_TRAY_LINUX_MINT_21_URL%">Download %NBFC_XFCE4_TRAY_TAG% (%NBFC_XFCE4_TRAY_LINUX_MINT_21_KB%KB)</a></td>
+            <td><code>sudo apt install ./%NBFC_XFCE4_TRAY_LINUX_MINT_21_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Fedora 44</td>
+            <td><a href="%NBFC_XFCE4_TRAY_FEDORA_44_URL%">Download %NBFC_XFCE4_TRAY_TAG% (%NBFC_XFCE4_TRAY_FEDORA_44_KB%KB)</a></td>
+            <td><code>sudo dnf install ./%NBFC_XFCE4_TRAY_FEDORA_44_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>Fedora 43</td>
+            <td><a href="%NBFC_XFCE4_TRAY_FEDORA_43_URL%">Download %NBFC_XFCE4_TRAY_TAG% (%NBFC_XFCE4_TRAY_FEDORA_43_KB%KB)</a></td>
+            <td><code>sudo dnf install ./%NBFC_XFCE4_TRAY_FEDORA_43_PACKAGE%</code></td>
+          </tr>
+          <tr>
+            <td>OpenSuse</td>
+            <td><a href="%NBFC_XFCE4_TRAY_OPENSUSE_URL%">Download %NBFC_XFCE4_TRAY_TAG% (%NBFC_XFCE4_TRAY_OPENSUSE_KB%KB)</a></td>
+            <td><code>sudo zypper install ./%NBFC_XFCE4_TRAY_OPENSUSE_PACKAGE%</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Whirr (TUI)</h3>
+      <p>
+        A simple but beautiful TUI written in Go for controlling fans.
+        Project: <a href="https://codeberg.org/abhyuday-fr/whirr" target="_blank" rel="noopener noreferrer">Codeberg</a>
+      </p>
     </section>
 
     <section id="getting-started-gui">

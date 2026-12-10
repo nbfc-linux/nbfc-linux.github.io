@@ -7,6 +7,10 @@ import requests
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
+CORE_DISTRIBUTIONS = ['ARCH', 'DEBIAN_BOOKWORM', 'DEBIAN_TRIXIE', 'UBUNTU_JAMMY', 'UBUNTU_NOBLE', 'UBUNTU_RESOLUTE', 'LINUX_MINT_21', 'LINUX_MINT_22', 'FEDORA_43', 'FEDORA_44', 'OPENSUSE']
+GUI_DISTRIBUTIONS = ['ARCH', 'DEBIAN', 'FEDORA', 'OPENSUSE']
+TRAY_DISTRIBUTIONS = ['ARCH', 'DEBIAN_BOOKWORM', 'DEBIAN_TRIXIE', 'UBUNTU_JAMMY', 'UBUNTU_NOBLE', 'LINUX_MINT_21', 'LINUX_MINT_22', 'FEDORA_43', 'FEDORA_44', 'OPENSUSE']
+
 class GitHubAsset:
     def __init__(self, data):
         self.name = data['name']
@@ -23,29 +27,28 @@ class GitHubLatestReleasesQuery:
         self.tag = data['tag_name']
         self.assets = [GitHubAsset(i) for i in data['assets']]
 
-def replace_asset_data(content, owner, repo, placeholder):
+def replace_asset_data(content, owner, repo, placeholder, distributions):
     releases = GitHubLatestReleasesQuery(owner, repo)
-    assets   = {k: None for k in ['DEBIAN', 'FEDORA', 'OPENSUSE', 'ARCHLINUX']}
+    assets = {}
 
     for asset in releases.assets:
-        if asset.name.endswith('.deb'):
-            assets['DEBIAN'] = asset
+        for key in distributions:
+            if asset.name.startswith(key.lower().replace('_', '-')):
+                assets[key] = asset
+                break
+        else:
+            raise RuntimeError(f"{repo}: no distribution matches asset {asset.name!r}")
 
-        elif asset.name.startswith('fedora-'):
-            assets['FEDORA'] = asset
-
-        elif asset.name.startswith('opensuse-'):
-            assets['OPENSUSE'] = asset
-
-        elif asset.name.endswith('pkg.tar.zst'):
-            assets['ARCHLINUX'] = asset
+    missing = [k for k in distributions if k not in assets]
+    if missing:
+        raise RuntimeError(f"{repo}: missing assets for {', '.join(missing)}")
 
     content = content.replace(f'%{placeholder}_TAG%', releases.tag)
 
-    for os, asset in assets.items():
-        content = content.replace(f'%{placeholder}_{os}_PACKAGE%', asset.name)
-        content = content.replace(f'%{placeholder}_{os}_URL%',     asset.url)
-        content = content.replace(f'%{placeholder}_{os}_KB%',      asset.size)
+    for key, asset in assets.items():
+        content = content.replace(f'%{placeholder}_{key}_PACKAGE%', asset.name)
+        content = content.replace(f'%{placeholder}_{key}_URL%',     asset.url)
+        content = content.replace(f'%{placeholder}_{key}_KB%',      asset.size)
 
     return content
 
@@ -53,9 +56,10 @@ def make_index_html():
     with open('index.in.html', 'r', encoding='UTF-8') as fh:
         content = fh.read()
 
-    content = replace_asset_data(content, 'nbfc-linux', 'nbfc-linux', 'NBFC_LINUX')
-    content = replace_asset_data(content, 'nbfc-linux', 'nbfc-gtk',   'NBFC_GTK')
-    content = replace_asset_data(content, 'nbfc-linux', 'nbfc-qt',    'NBFC_QT')
+    content = replace_asset_data(content, 'nbfc-linux', 'nbfc-linux', 'NBFC_LINUX', CORE_DISTRIBUTIONS)
+    content = replace_asset_data(content, 'nbfc-linux', 'nbfc-gtk',   'NBFC_GTK', GUI_DISTRIBUTIONS)
+    content = replace_asset_data(content, 'nbfc-linux', 'nbfc-qt',    'NBFC_QT', GUI_DISTRIBUTIONS)
+    content = replace_asset_data(content, 'nbfc-linux', 'nbfc-xfce4-tray', 'NBFC_XFCE4_TRAY', TRAY_DISTRIBUTIONS)
 
     with open('index.html', 'w', encoding='UTF-8') as fh:
         fh.write(content)
